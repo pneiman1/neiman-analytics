@@ -1,16 +1,15 @@
 import type { ReactNode } from "react";
 
-import { AirflowMark } from "@/components/AirflowMark";
+import { FabricMark } from "@/components/FabricMark";
 import { BRAND_MARKS } from "@/lib/brand-marks";
 
 /**
- * The stack behind all three verticals, shown as brand marks under the hero CTAs,
+ * The stack behind the verticals, shown as brand marks under the hero CTAs,
  * each in its own brand color.
  *
- * Airflow is a real multi-color component: its pinwheel is four two-tone
- * blades, which a single-path icon set can't express. dbt has no simple-icons
- * entry — pulled for trademark reasons — so it renders as a wordmark in dbt
- * Labs' orange, close to how they present it anyway.
+ * Fabric is a real multi-path gradient logo (see FabricMark). dbt has no
+ * simple-icons entry — pulled for trademark reasons — so it renders as a
+ * wordmark in dbt Labs' orange, close to how they present it anyway.
  */
 
 /** Single-path simple-icons mark, painted in its brand color. */
@@ -30,7 +29,8 @@ function IconMark({ label }: { label: string }) {
 }
 
 const ITEMS: { label: string; node: ReactNode }[] = [
-  { label: "Snowflake", node: <IconMark label="Snowflake" /> },
+  { label: "Databricks", node: <IconMark label="Databricks" /> },
+  { label: "Microsoft Fabric", node: <FabricMark className="h-5 w-5" /> },
   {
     label: "dbt",
     node: (
@@ -42,7 +42,6 @@ const ITEMS: { label: string; node: ReactNode }[] = [
       </span>
     ),
   },
-  { label: "Apache Airflow", node: <AirflowMark className="h-5 w-5" /> },
   { label: "Next.js", node: <IconMark label="Next.js" /> },
   { label: "Fly.io", node: <IconMark label="Fly.io" /> },
 ];

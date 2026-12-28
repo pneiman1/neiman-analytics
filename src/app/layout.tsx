@@ -19,9 +19,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Neiman Analytics — Data platforms for healthcare",
+  title: "Neiman Analytics — Data platforms on Databricks and Microsoft Fabric",
   description:
-    "Phillip Neiman builds analytics platforms that turn operational data into decisions. Creator of Regimen, Yield and Barrel.",
+    "Phillip Neiman builds analytics platforms that turn operational data into decisions. Industry analytics on Databricks and Microsoft Fabric. Creator of Regimen, Yield and Barrel.",
 };
 
 export default function RootLayout({

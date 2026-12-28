@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 import { Counter } from "@/components/Counter";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
+import { INDUSTRIES, PLATFORMS } from "@/lib/offer";
 
 /**
  * PLACEHOLDER FIGURES — swap these for real numbers before publishing.
@@ -15,8 +18,8 @@ const STATS = [
 const CAPABILITIES = [
   {
     title: "Data platform architecture",
-    body: "Warehouse design, ELT orchestration, and the contracts between them. Built to survive schema drift and staff turnover.",
-    stack: ["Snowflake", "Airflow", "dbt"],
+    body: "Lakehouse design, pipeline orchestration, and the contracts between them. Built to survive schema drift and staff turnover.",
+    stack: ["Databricks", "Microsoft Fabric", "Unity Catalog"],
   },
   {
     title: "Analytics engineering",
@@ -88,15 +91,15 @@ const WORK = [
     tag: "Product",
     summary:
       "Analytics intelligence for cosmetic dermatology practices — provider performance, channel attribution, recall and no-show risk, from raw practice-management data through to a dashboard clinicians actually open. The first of the three verticals below, and the one the shared platform was factored out of.",
-    stack: ["Snowflake", "dbt", "Airflow", "FastAPI", "Next.js", "Fly.io"],
+    stack: ["Databricks", "FastAPI", "Next.js", "Fly.io"],
     featured: true,
   },
   {
-    name: "platform-core",
+    name: "The platform",
     tag: "Infrastructure",
     summary:
-      "The shared Python foundation underneath the products — config, connections, and pipeline primitives factored out so a new data product starts at week three instead of week one.",
-    stack: ["Python", "Pytest", "Ruff"],
+      "The shared foundation underneath the products, on Databricks and Microsoft Fabric — governed lakehouse, configuration-driven pipelines and eight industry packages, so a new client starts at week three instead of week one.",
+    stack: ["Databricks", "Microsoft Fabric", "Python"],
     featured: false,
   },
 ];
@@ -242,6 +245,63 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* ---- Platforms & industries ------------------------------------ */}
+      <section id="platforms" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-28">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            Platforms &amp; industries
+          </p>
+          <h2 className="text-silver mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            Databricks and Fabric, packaged by industry.
+          </h2>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            The same approach, delivered in your own cloud account: a governed
+            lakehouse, the headline analytic for your industry, dashboards, AI
+            Canvas and chat — run with automated pipelines, CI/CD and
+            monitoring.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {PLATFORMS.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 110}>
+              <Link
+                href={`/platforms/${p.slug}`}
+                className="group card flex h-full flex-col p-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              >
+                <h3 className="font-display text-2xl font-semibold tracking-tight">
+                  {p.name}
+                </h3>
+                <p className="mt-4 flex-1 leading-relaxed text-muted">
+                  {p.tagline}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-muted transition-colors group-hover:text-white">
+                  Read more
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                    &rarr;
+                  </span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={120}>
+          <ul className="mt-10 flex flex-wrap gap-2">
+            {INDUSTRIES.map((ind) => (
+              <li key={ind.slug}>
+                <Link
+                  href={`/industries/${ind.slug}`}
+                  className="inline-block rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-white/30 hover:text-foreground"
+                >
+                  {ind.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
 
       {/* ---- Capabilities --------------------------------------------- */}
