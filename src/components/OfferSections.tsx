@@ -245,11 +245,11 @@ export function IndustryCard({
         href={`/industries/${industry.slug}`}
         className="group card flex h-full flex-col p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <h3 className="font-display text-xl font-semibold tracking-tight">
             {industry.name}
           </h3>
-          <span className="shrink-0 rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
+          <span className="rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
             {COMPLIANCE[industry.compliance].label}
           </span>
         </div>

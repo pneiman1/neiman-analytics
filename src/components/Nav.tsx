@@ -58,14 +58,14 @@ export function Nav() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-5 md:hidden">
+        <div className="flex items-center gap-4 md:hidden">
           <Link href="/platforms" className="text-sm text-muted hover:text-foreground">
             Platforms
           </Link>
           <Link href="/industries" className="text-sm text-muted hover:text-foreground">
             Industries
           </Link>
-          <Link href="/#contact" className="btn btn-secondary !px-4 !py-2">
+          <Link href="/#contact" className="btn btn-secondary hidden !px-4 !py-2 sm:inline-flex">
             Contact
           </Link>
         </div>
