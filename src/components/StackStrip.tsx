@@ -43,7 +43,6 @@ type Item = {
 const ITEMS: Item[] = [
   { label: "Databricks", mark: <IconMark name="Databricks" /> },
   { label: "Fabric", mark: <FabricMark className={MARK_CLASS} /> },
-  { label: "Snowflake", mark: <IconMark name="Snowflake" /> },
   { label: "dbt", color: "#FF694A" },
   { label: "PySpark", mark: <IconMark name="Apache Spark" /> },
   { label: "Azure", mark: <AzureMark className={MARK_CLASS} /> },
