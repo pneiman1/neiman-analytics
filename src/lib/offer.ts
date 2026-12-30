@@ -86,8 +86,6 @@ export const COMPLIANCE: Record<
   },
 };
 
-const DEMO = "https://demo.neimananalytics.com";
-
 export const INDUSTRIES: Industry[] = [
   {
     slug: "manufacturing-distribution",
@@ -124,12 +122,13 @@ export const INDUSTRIES: Industry[] = [
       types: ["Vendor invoices", "Vendor statements", "Purchase orders"],
     },
     compliance: "standard",
+    product: "Forge",
     demos: [
       {
-        label: "Manufacturing & distribution demo",
-        href: `${DEMO}/manufacturing-distribution`,
+        label: "Forge",
+        href: "https://forge.neimananalytics.com",
         kind: "preview",
-        note: "Dashboards, AI Canvas and chat over a sample two-company Finance & Operations dataset.",
+        note: "Forge, our manufacturing and distribution product, built on Microsoft Fabric. A first look while the full demo is finished.",
       },
     ],
     sources: [
@@ -325,12 +324,13 @@ export const INDUSTRIES: Industry[] = [
       types: ["Bank statements", "Loan documents"],
     },
     compliance: "glba",
+    product: "Teller",
     demos: [
       {
-        label: "Financial services demo",
-        href: `${DEMO}/financial-services`,
+        label: "Teller",
+        href: "https://teller.neimananalytics.com",
         kind: "preview",
-        note: "Dashboards, AI Canvas, chat and document review.",
+        note: "Teller, our product for banks and credit unions. Dashboards, AI Canvas, chat and document review over a sample credit union.",
       },
     ],
     sources: [
@@ -364,12 +364,13 @@ export const INDUSTRIES: Industry[] = [
       ],
     },
     compliance: "pci_out_of_scope",
+    product: "Gate",
     demos: [
       {
-        label: "Venues & events demo",
-        href: `${DEMO}/venue-events`,
+        label: "Gate",
+        href: "https://gate.neimananalytics.com",
         kind: "preview",
-        note: "Dashboards, AI Canvas and chat over a sample season.",
+        note: "Gate, our product for venues. Dashboards, AI Canvas and chat over a sample ballpark season.",
       },
     ],
     sources: [
@@ -401,12 +402,13 @@ export const INDUSTRIES: Industry[] = [
       ],
     },
     compliance: "standard",
+    product: "Endcap",
     demos: [
       {
-        label: "Consumer goods demo",
-        href: `${DEMO}/consumer-goods`,
+        label: "Endcap",
+        href: "https://endcap.neimananalytics.com",
         kind: "preview",
-        note: "An early look at the sample data and AI Canvas.",
+        note: "Endcap, our product for consumer brands. A first look at the sample data.",
       },
     ],
     sources: [
@@ -442,12 +444,13 @@ export const INDUSTRIES: Industry[] = [
       types: ["Claims", "ACORD forms", "Loss runs"],
     },
     compliance: "glba",
+    product: "Binder",
     demos: [
       {
-        label: "Insurance demo",
-        href: `${DEMO}/insurance`,
+        label: "Binder",
+        href: "https://binder.neimananalytics.com",
         kind: "preview",
-        note: "An early look at the sample data and AI Canvas.",
+        note: "Binder, our product for insurance agencies. A first look at the sample data.",
       },
     ],
     sources: [
@@ -602,6 +605,6 @@ export const TIERS = [
   {
     step: "04",
     name: "Subscriptions",
-    body: "For practices and operators who want the product without the platform project: Regimen for healthcare, Yield for coffee, Barrel for breweries and Shelf for retail.",
+    body: "For practices and operators who want the product without the platform project: Regimen for healthcare, Yield for coffee, Barrel for breweries, Shelf for retail, Teller for banks and credit unions, Gate for venues, Forge for manufacturers and distributors, Endcap for consumer brands and Binder for insurance agencies.",
   },
 ];
