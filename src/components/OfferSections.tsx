@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import {
   COMPLIANCE,
   DELIVERY,
+  ML_QUALITY,
   TIERS,
   type Compliance,
   type DemoLink,
@@ -182,6 +183,82 @@ export function DemoLinks({ demos }: { demos: DemoLink[] }) {
         </Reveal>
       ))}
     </div>
+  );
+}
+
+/** "ML and AI you can measure": model lifecycle, evals, quality dashboards. */
+export function MlQualitySection() {
+  return (
+    <Section id="ml-ai-quality">
+      <SectionHeading eyebrow={ML_QUALITY.eyebrow} title={ML_QUALITY.title}>
+        {ML_QUALITY.intro}
+      </SectionHeading>
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        {ML_QUALITY.pillars.map((p, i) => (
+          <Reveal key={p.title} delay={i * 80}>
+            <article className="card flex h-full flex-col p-8">
+              <span className="font-mono text-xs text-muted">{p.label}</span>
+              <h3 className="mt-3 font-display text-lg font-semibold tracking-tight">
+                {p.title}
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
+              <div className="mt-6 text-sm">
+                <Bullets items={p.points} />
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/** A flagship operational app inside an industry package, with a demo link. */
+export function SpotlightCard({
+  spotlight,
+}: {
+  spotlight: NonNullable<Industry["spotlight"]>;
+}) {
+  return (
+    <article className="card p-8 sm:p-10">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+        {spotlight.eyebrow}
+      </p>
+      <h2 className="text-silver mt-4 font-display text-3xl font-semibold tracking-tight">
+        {spotlight.title}
+      </h2>
+      <p className="mt-5 max-w-3xl leading-relaxed text-muted">
+        {spotlight.body}
+      </p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <Bullets items={spotlight.points} />
+        {spotlight.question && (
+          <div className="self-start rounded-xl border border-line bg-white/[0.02] p-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted/80">
+              Ask the copilot
+            </p>
+            <p className="mt-4 font-display text-xl leading-snug text-foreground/90">
+              &ldquo;{spotlight.question}&rdquo;
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              The answer names the sections, the carts and the expected sales,
+              and shows the forecast and plan it came from.
+            </p>
+          </div>
+        )}
+      </div>
+      <a
+        href={spotlight.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-secondary mt-10"
+      >
+        {spotlight.linkLabel}
+        <span aria-hidden="true" className="ml-1.5">
+          &rarr;
+        </span>
+      </a>
+    </article>
   );
 }
 

@@ -7,6 +7,7 @@ import {
   ContactCta,
   DeliveryGrid,
   IndustryCard,
+  MlQualitySection,
   PageHeader,
   Section,
   SectionHeading,
@@ -97,6 +98,8 @@ export default function PlatformPage({ params }: { params: { slug: string } }) {
           ))}
         </div>
       </Section>
+
+      {platform.mlQuality && <MlQualitySection />}
 
       <Section>
         <SectionHeading
