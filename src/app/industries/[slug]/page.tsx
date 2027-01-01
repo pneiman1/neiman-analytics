@@ -8,9 +8,11 @@ import {
   ContactCta,
   DeliveryGrid,
   DemoLinks,
+  MlQualitySection,
   PageHeader,
   Section,
   SectionHeading,
+  SpotlightCard,
   TierLadder,
 } from "@/components/OfferSections";
 import { Reveal } from "@/components/Reveal";
@@ -133,6 +135,18 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
           </article>
         </Reveal>
       </Section>
+
+      {/* ---- Flagship app (e.g. Beer Cart Ops) ------------------------ */}
+      {ind.spotlight && (
+        <Section id={ind.spotlight.eyebrow.toLowerCase().replace(/\s+/g, "-")}>
+          <Reveal>
+            <SpotlightCard spotlight={ind.spotlight} />
+          </Reveal>
+        </Section>
+      )}
+
+      {/* ---- ML and AI you can measure -------------------------------- */}
+      {ind.mlQuality && <MlQualitySection />}
 
       {/* ---- Document intelligence ------------------------------------ */}
       {ind.documents && (

@@ -37,6 +37,18 @@ export type Industry = {
   demos: DemoLink[];
   /** Source systems we connect to first. */
   sources: string[];
+  /** Show the "ML and AI you can measure" section on this industry page. */
+  mlQuality?: boolean;
+  /** A flagship operational app inside the package, with its own demo link. */
+  spotlight?: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    points: string[];
+    question?: string;
+    href: string;
+    linkLabel: string;
+  };
 };
 
 export const COMPLIANCE: Record<
@@ -379,6 +391,22 @@ export const INDUSTRIES: Industry[] = [
       "Staffing and scheduling",
       "Weather and event calendars",
     ],
+    mlQuality: true,
+    spotlight: {
+      eyebrow: "Beer Cart Ops",
+      title: "Roaming carts, sent where the demand is.",
+      body: "Roaming beer carts sell the most when they are in the right sections at the right moment, and a cart that runs dry mid-inning is lost revenue. Beer Cart Ops forecasts demand for every section, inning by inning, and turns it into a dispatch and restock plan your concessions team can act on during the game.",
+      points: [
+        "Beer demand forecast for every section and every inning, using attendance by section, weather, the score, the opponent and promotions such as dollar-beer nights",
+        "A cart dispatch plan each inning: which cart goes to which section, weighing expected sales against running out and walking time",
+        "A keg restock plan each inning, so carts are refilled before they run dry rather than after",
+        "Live replay of a game, inning by inning, showing how the forecast and the plan change as the game unfolds",
+        "A concessions copilot that answers in plain English, with the forecast numbers and the reasoning behind each recommendation",
+      ],
+      question: "Where should carts go next inning?",
+      href: "https://gate.neimananalytics.com",
+      linkLabel: "See Beer Cart Ops in Gate",
+    },
   },
   {
     slug: "consumer-goods",
@@ -475,6 +503,8 @@ export type Platform = {
   lead?: { title: string; body: string; points: string[]; industry: string };
   pillars: { title: string; body: string }[];
   industries: string[];
+  /** Show the "ML and AI you can measure" section on this platform page. */
+  mlQuality?: boolean;
 };
 
 export const PLATFORMS: Platform[] = [
@@ -558,12 +588,58 @@ export const PLATFORMS: Platform[] = [
       "consumer-goods",
       "insurance",
     ],
+    mlQuality: true,
   },
 ];
 
 export function getPlatform(slug: string) {
   return PLATFORMS.find((p) => p.slug === slug);
 }
+
+/** "ML and AI you can measure": how models and AI features are kept honest. */
+export const ML_QUALITY = {
+  eyebrow: "ML and AI you can measure",
+  title: "Models and AI you can check, not just trust.",
+  intro:
+    "Every forecast, every AI answer and every extracted field is scored, tracked and shown to you. Quality is measured on every change and visible in the app, so you can see how well the system is doing instead of taking it on faith.",
+  pillars: [
+    {
+      label: "01",
+      title: "A managed model lifecycle",
+      body: "Every model is tracked and versioned in MLflow on Databricks, so you can see exactly what is running and how it was built.",
+      points: [
+        "Every training run recorded: the data, the settings, the accuracy and what drove each prediction",
+        "A current champion and a challenger for each model, versioned in Unity Catalog",
+        "A challenger is promoted only when it beats the champion on a backtest against past data",
+        "Retrained weekly on the latest data",
+        "Drift monitoring on the inputs and the predictions, so a model going stale is flagged before it misleads anyone",
+      ],
+    },
+    {
+      label: "02",
+      title: "Evals on every change",
+      body: "The AI features are tested the way the code is. Each change is scored automatically against a fixed set of questions and documents with known answers before it can ship.",
+      points: [
+        "Plain-English questions: is the query it writes correct, and does it return the right numbers?",
+        "Document extraction: accuracy field by field and document type by document type, and whether low-confidence flags land on the fields that are actually wrong",
+        "Assistant answers: judged automatically for correctness, for being grounded in your data, for relevance and for safety",
+        "A change that lowers any quality score by more than 5 points can't ship",
+      ],
+    },
+    {
+      label: "03",
+      title: "Quality dashboards in every app",
+      body: "Every app includes a Model & AI Quality view, in plain language, for the people who rely on the numbers.",
+      points: [
+        "Model accuracy over time, on backtests and on live results",
+        "Drift status for every model",
+        "Champion versus challenger, and why the current model is the one in use",
+        "Eval scores by area, with the trend",
+        "Plain summaries of recent AI answers",
+      ],
+    },
+  ],
+};
 
 /** How every engagement is delivered, on either platform. */
 export const DELIVERY = [
